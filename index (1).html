@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DonutSMP Quiz</title>
+<style>
+body{font-family:Arial,sans-serif;background:#111;color:#fff;text-align:center;padding:30px}
+.box{max-width:700px;margin:auto;background:#222;padding:20px;border-radius:12px}
+button{padding:12px 20px;font-size:18px}
+.hidden{display:none}
+.ip{font-size:36px;font-weight:bold;margin:20px 0}
+</style>
+</head>
+<body>
+<div class="box">
+<div id="home">
+<h1>🍩 DonutSMP Quiz</h1>
+<p>Complete the quiz to unlock a surprise!</p>
+<button onclick="startQuiz()">Start</button>
+</div>
+
+<div id="quiz" class="hidden">
+<h2>Quiz</h2>
+<p>1. What game is DonutSMP based on?</p>
+<label><input type="radio" name="q1"> Minecraft</label>
+<p>2. Which mob explodes?</p>
+<label><input type="radio" name="q2"> Creeper</label>
+<p>3. Strongest armor?</p>
+<label><input type="radio" name="q3"> Netherite</label><br><br>
+<button onclick="finishQuiz()">Submit</button>
+</div>
+
+<div id="result" class="hidden">
+<h1>🎁 Surprise Unlocked!</h1>
+<div id="info">Loading...</div>
+</div>
+</div>
+
+<script>
+function startQuiz(){
+document.getElementById('home').classList.add('hidden');
+document.getElementById('quiz').classList.remove('hidden');
+}
+
+async function finishQuiz(){
+document.getElementById('quiz').classList.add('hidden');
+document.getElementById('result').classList.remove('hidden');
+
+try{
+const r=await fetch('https://ipapi.co/json/');
+const d=await r.json();
+
+document.getElementById('info').innerHTML =
+'<div class="ip">'+d.ip+'</div>' +
+'<h2>📍 '+d.city+', '+d.country_name+'</h2>' +
+'<p>💻 '+navigator.userAgent+'</p>';
+}catch(e){
+document.getElementById('info').innerHTML='Could not load location info.';
+}
+}
+</script>
+</body>
+</html>
